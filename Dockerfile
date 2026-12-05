@@ -7,7 +7,7 @@ RUN go mod download
 COPY . .
 RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -ldflags="-s -w" -o /llmux ./cmd/llmux
 
-FROM alpine:3.24
+FROM alpine:3.25
 # ca-certificates: the Anthropic provider calls https://api.anthropic.com.
 RUN apk add --no-cache ca-certificates tzdata
 COPY --from=builder /llmux /usr/local/bin/llmux
